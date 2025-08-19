@@ -1,0 +1,10 @@
+Instruction-level parallelism (ILP) means that a processor tries to run multiple instructions at the same time during a single clock cycle.
+
+In each cycle, the processor checks how many instructions it can do together.
+
+Sometimes, it might even do less than one full instruction per cycle if things are slow.
+
+There are two ways to do ILP: one is hardware-based, and the other is software-based.
+
+In the software approach, the computer (or compiler) decides in advance which instructions can run at the same time, before the program runs. This is called static parallelism.
+

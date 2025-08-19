@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - BLUE BANK</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .register-container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 300px;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #4CAF50;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .link {
+      text-align: center;
+      margin-top: 10px;
+    }
+    .link a {
+      text-decoration: none;
+      color: #4CAF50;
+    }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <h2>Register for BLUE BANK</h2>
+    <form id="registerForm" method="POST">
+      <input type="text" id="newUsername" name="username" placeholder="Choose Username" required />
+      <input type="password" id="newPassword" name="password" placeholder="Choose Password" required />
+      <button type="submit">Register</button>
+    </form>
+    <div class="link">
+      <p>Already have an account? <a href="C:\Users\MOHAN SURESH\OneDrive\Desktop\Finalproject\loginpage.html">Login here</a></p>
+    </div>
+  </div>
+
+  <script>
+    // For simplicity, registration here won't save data. You can expand this as needed.
+    const registerForm = document.getElementById("registerForm");
+    registerForm.onsubmit = function(event) {
+      event.preventDefault();
+      alert("Registration successful! Please log in.");
+      window.location.href = "login.html"; // Redirecting back to login page
+    };
+  </script>
+</body>
+</html>

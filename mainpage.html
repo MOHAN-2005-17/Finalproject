@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <title>BLUE BANK</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100">
+
+
+
+    <header class="bg-blue-800 text-white fixed top-0 left-0 w-full z-10 shadow">
+
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+
+            <div class="text-2xl font-bold">BLUE BANK</div>
+
+            <nav class="space-x-6 text-sm">
+
+                <a href="#" onclick="showAccounts()" class="hover:text-blue-300">Accounts</a>
+
+                <a href="#" onclick="showPayments()" class="hover:text-blue-300">Payments</a>
+
+                <a href="#" onclick="showLoans()" class="hover:text-blue-300">Loans</a>
+
+                <a href="#" class="hover:text-blue-300">Insurance</a>
+
+                <a href="#" class="hover:text-blue-300">Offers</a>
+
+                <a href="#" class="hover:text-blue-300">Help</a>
+
+                <button onclick="logout()" class="bg-white text-blue-800 px-3 py-1 rounded hover:bg-gray-200">Logout</button>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <main id="dashboardContent" class="pt-28 max-w-6xl mx-auto px-4">
+
+        <h1 class="text-3xl font-semibold mb-6 text-gray-800">Welcome to BLUE BANK</h1>
+
+
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <div onclick="navigateTo('withdraw')" class="cursor-pointer p-6 bg-white rounded-xl shadow hover:shadow-lg transition">
+
+                <h2 class="text-xl font-bold text-blue-700 mb-2">Withdraw</h2>
+
+                <p class="text-sm text-gray-600">Withdraw funds securely from your account.</p>
+
+            </div>
+
+            <div onclick="navigateTo('deposit')" class="cursor-pointer p-6 bg-white rounded-xl shadow hover:shadow-lg transition">
+
+                <h2 class="text-xl font-bold text-green-700 mb-2">Deposit</h2>
+
+                <p class="text-sm text-gray-600">Deposit money into your account instantly.</p>
+
+            </div>
+
+            <div onclick="navigateTo('electricity')" class="cursor-pointer p-6 bg-white rounded-xl shadow hover:shadow-lg transition">
+
+                <h2 class="text-xl font-bold text-yellow-700 mb-2">Electricity Bill</h2>
+
+                <p class="text-sm text-gray-600">Pay your electricity bills conveniently.</p>
+
+            </div>
+
+            <div onclick="navigateTo('movies')" class="cursor-pointer p-6 bg-white rounded-xl shadow hover:shadow-lg transition">
+
+                <h2 class="text-xl font-bold text-pink-700 mb-2">Movie Tickets</h2>
+
+                <p class="text-sm text-gray-600">Book movie tickets quickly and easily.</p>
+
+            </div>
+
+            <div onclick="navigateTo('recharge')" class="cursor-pointer p-6 bg-white rounded-xl shadow hover:shadow-lg transition">
+
+                <h2 class="text-xl font-bold text-purple-700 mb-2">Mobile Recharge</h2>
+
+                <p class="text-sm text-gray-600">Recharge your phone or data plan.</p>
+
+            </div>
+
+            <div onclick="navigateTo('upi')" class="cursor-pointer p-6 bg-white rounded-xl shadow hover:shadow-lg transition">
+
+                <h2 class="text-xl font-bold text-red-700 mb-2">UPI Payments</h2>
+
+                <p class="text-sm text-gray-600">Send and receive money with UPI.</p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <div id="withdrawSection" class="hidden fixed top-0 left-0 w-full h-full bg-gray-100 z-20 flex items-center justify-center">
+
+        <div class="bg-white p-8 rounded-xl shadow-lg max-w-md w-full">
+
+            <h2 class="text-2xl font-semibold text-blue-700 mb-4">Withdraw Funds</h2>
+
+            <p class="mb-2 text-gray-700">Current Saving Account Balance: <span id="currentWithdrawBalance">₹0</span></p>
+
+            <div class="mb-4">
+
+                <label for="withdrawAmount" class="block text-gray-700 text-sm font-bold mb-2">Amount to Withdraw:</label>
+
+                <input type="number" id="withdrawAmount" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" placeholder="Enter amount">
+
+            </div>
+
+            <div class="flex justify-end">
+
+                <button onclick="goBackToDashboard()" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded mr-2 focus:outline-none focus:shadow-outline">Back</button>
+
+                <button onclick="processWithdraw()" class="bg-blue-700 hover:bg-blue-900 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Withdraw</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div id="depositSection" class="hidden fixed top-0 left-0 w-full h-full bg-gray-100 z-20 flex items-center justify-center">
+
+        <div class="bg-white p-8 rounded-xl shadow-lg max-w-md w-full">
+
+            <h2 class="text-2xl font-semibold text-green-700 mb-4">Deposit Funds</h2>
+
+            <p class="mb-2 text-gray-700">Current Saving Account Balance: <span id="currentDepositBalance">₹0</span></p>
+
+            <div class="mb-4">
+
+                <label for="depositAmount" class="block text-gray-700 text-sm font-bold mb-2">Amount to Deposit:</label>
+
+                <input type="number" id="depositAmount" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" placeholder="Enter amount">
+
+            </div>
+
+            <div class="flex justify-end">
+
+                <button onclick="goBackToDashboard()" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded mr-2 focus:outline-none focus:shadow-outline">Back</button>
+
+                <button onclick="processDeposit()" class="bg-green-700 hover:bg-green-900 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Deposit</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div id="accountsSection" class="hidden fixed top-0 left-0 w-full h-full bg-gray-100 z-20 flex items-center justify-center">
+
+        <div class="bg-white p-8 rounded-xl shadow-lg max-w-md w-full">
+
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Your Accounts</h2>
+
+            <p class="mb-2 text-gray-700">Saving Account Balance: <span id="savingAccountBalance">₹0</span></p>
+
+            <p class="mb-4 text-gray-700">Fixed Deposits Balance: <span id="fixedDepositBalance">₹0</span></p>
+
+            <div class="flex justify-end">
+
+                <button onclick="goBackToDashboard()" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Back to Dashboard</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div id="paymentsSection" class="hidden fixed top-0 left-0 w-full h-full bg-gray-100 z-20 flex justify-center items-center pt-28 overflow-y-auto">
+
+        <div class="bg-white p-8 rounded-xl shadow-lg max-w-md w-full">
+
+            <h2 class="text-2xl font-semibold text-indigo-700 mb-4">Payment History</h2>
+
+            <ul id="paymentHistoryList" class="space-y-2">
+
+                <li class="text-gray-600">No transactions yet.</li>
+
+            </ul>
+
+            <div class="flex justify-end mt-4">
+
+                <button onclick="goBackToDashboard()" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Back to Dashboard</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div id="loansSection" class="hidden fixed top-0 left-0 w-full h-full bg-gray-100 z-20 flex justify-center items-center pt-28 overflow-y-auto">
+
+        <div class="bg-white p-8 rounded-xl shadow-lg max-w-md w-full">
+
+            <h2 class="text-2xl font-semibold text-indigo-700 mb-4">Our Loan Options</h2>
+
+            <div class="space-y-4">
+
+                <div class="p-4 bg-gray-100 rounded-md">
+
+                    <h3 class="font-semibold text-lg text-blue-600">Bike Loan</h3>
+
+                    <button class="mt-2 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded text-sm focus:outline-none focus:shadow-outline">Learn More</button>
+
+                </div>
+
+                <div class="p-4 bg-gray-100 rounded-md">
+
+                    <h3 class="font-semibold text-lg text-green-600">Car Loan</h3>
+
+                    <button class="mt-2 bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded text-sm focus:outline-none focus:shadow-outline">Learn More</button>
+
+                </div>
+
+                <div class="p-4 bg-gray-100 rounded-md">
+
+                    <h3 class="font-semibold text-lg text-yellow-600">Gold Loan</h3>
+
+                    <button class="mt-2 bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded text-sm focus:outline-none focus:shadow-outline">Learn More</button>
+
+                </div>
+
+                <div class="p-4 bg-gray-100 rounded-md">
+
+                    <h3 class="font-semibold text-lg text-purple-600">Silver Loan</h3>
+
+                    <button class="mt-2 bg-purple-500 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded text-sm focus:outline-none focus:shadow-outline">Learn More</button>
+
+                </div>
+
+            </div>
+
+            <div class="flex justify-end mt-4">
+
+                <button onclick="goBackToDashboard()" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Back to Dashboard</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        let savingBalance = 0;
+
+        let fixedDepositBalance = 0;
+
+        const paymentHistory = [];
+
+
+
+        const dashboardContent = document.getElementById('dashboardContent');
+
+        const withdrawSection = document.getElementById('withdrawSection');
+
+        const depositSection = document.getElementById('depositSection');
+
+        const accountsSection = document.getElementById('accountsSection');
+
+        const paymentsSection = document.getElementById('paymentsSection');
+
+        const paymentHistoryList = document.getElementById('paymentHistoryList');
+
+        const currentWithdrawBalance = document.getElementById('currentWithdrawBalance');
+
+        const currentDepositBalance = document.getElementById('currentDepositBalance');
+
+        const savingAccountBalanceDisplay = document.getElementById('savingAccountBalance');
+
+        const fixedDepositBalanceDisplay = document.getElementById('fixedDepositBalance');
+
+        const loansSection = document.getElementById('loansSection'); // Get the loans section element
+
+
+
+        function navigateTo(service) {
+
+            if (service === 'withdraw') {
+
+                dashboardContent.classList.add('hidden');
+
+                withdrawSection.classList.remove('hidden');
+
+                updateWithdrawBalanceDisplay();
+
+            } else if (service === 'deposit') {
+
+                dashboardContent.classList.add('hidden');
+
+                depositSection.classList.remove('hidden');
+
+                updateDepositBalanceDisplay();
+
+            } else {
+
+                alert("Navigating to: " + service);
+
+                // Replace alert with actual routing logic if using SPA framework
+
+            }
+
+        }
+
+
+
+        function goBackToDashboard() {
+
+            dashboardContent.classList.remove('hidden');
+
+            withdrawSection.classList.add('hidden');
+
+            depositSection.classList.add('hidden');
+
+            accountsSection.classList.add('hidden');
+
+            paymentsSection.classList.add('hidden');
+
+            loansSection.classList.add('hidden'); // Hide the loans section as well
+
+        }
+
+
+
+        function processWithdraw() {
+
+            const amount = parseFloat(document.getElementById('withdrawAmount').value);
+
+            if (!isNaN(amount) && amount > 0 && amount <= savingBalance) {
+
+                savingBalance -= amount;
+
+                updateWithdrawBalanceDisplay();
+
+                addPaymentToHistory(`Withdrawal of ₹${amount}`);
+
+                alert(`₹${amount} withdrawn successfully. Current Saving Balance: ₹${savingBalance}`);
+
+                goBackToDashboard();
+
+            } else if (isNaN(amount) || amount <= 0) {
+
+                alert("Please enter a valid positive amount to withdraw.");
+
+            } else {
+
+                alert("Insufficient balance.");
+
+            }
+
+        }
+
+
+
+        function processDeposit() {
+
+            const amount = parseFloat(document.getElementById('depositAmount').value);
+
+            if (!isNaN(amount) && amount > 0) {
+
+                savingBalance += amount;
+
+                updateDepositBalanceDisplay();
+
+                addPaymentToHistory(`Deposit of ₹${amount}`);
+
+                alert(`₹${amount} deposited successfully. Current Saving Balance: ₹${savingBalance}`);
+
+                goBackToDashboard();
+
+            } else {
+
+                alert("Please enter a valid positive amount to deposit.");
+
+            }
+
+        }
+
+
+
+        function updateWithdrawBalanceDisplay() {
+
+            currentWithdrawBalance.textContent = `₹${savingBalance}`;
+
+        }
+
+
+
+        function updateDepositBalanceDisplay() {
+
+            currentDepositBalance.textContent = `₹${savingBalance}`;
+
+        }
+
+
+
+        function showAccounts() {
+
+            dashboardContent.classList.add('hidden');
+
+            accountsSection.classList.remove('hidden');
+
+            savingAccountBalanceDisplay.textContent = `₹${savingBalance}`;
+
+            fixedDepositBalanceDisplay.textContent = `₹${fixedDepositBalance}`;
+
+        }
+
+
+
+        function showPayments() {
+
+            dashboardContent.classList.add('hidden');
+
+            paymentsSection.classList.remove('hidden');
+
+            displayPaymentHistory();
+
+        }
+
+
+
+        function addPaymentToHistory(transaction) {
+
+            const now = new Date();
+
+            const timestamp = now.toLocaleString();
+
+            paymentHistory.push(`${timestamp}: ${transaction}`);
+
+            displayPaymentHistory();
+
+        }
+
+
+
+        function displayPaymentHistory() {
+
+            paymentHistoryList.innerHTML = ''; // Clear previous history
+
+            if (paymentHistory.length === 0) {
+
+                const listItem = document.createElement('li');
+
+                listItem.className = 'text-gray-600';
+
+                listItem.textContent = 'No transactions yet.';
+
+                paymentHistoryList.appendChild(listItem);
+
+            } else {
+
+                paymentHistory.forEach(entry => {
+
+                    const listItem = document.createElement('li');
+
+                    listItem.className = 'text-gray-600';
+
+                    listItem.textContent = entry;
+
+                    paymentHistoryList.appendChild(listItem);
+
+                });
+
+            }
+
+        }
+
+
+
+        function showLoans() {
+
+            dashboardContent.classList.add('hidden');
+
+            loansSection.classList.remove('hidden');
+
+        }
+
+
+
+        function logout() {
+
+            window.location.reload(); // Simulate logout
+
+        }
+
+
+
+        // Initial balance update on load
+
+        updateWithdrawBalanceDisplay();
+
+        updateDepositBalanceDisplay();
+
+        displayPaymentHistory(); // Initialize payment history display
+
+    </script>
+
+</body>
+
+</html> 
